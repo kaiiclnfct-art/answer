@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Segoe UI,sans-serif;
+    background:radial-gradient(circle at top,#050816,#02030a);
+    color:white;
+}
+
+/* background glow */
+.glow{
+    position:absolute;
+    width:600px;
+    height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(80,160,255,.2),transparent 70%);
+    filter:blur(40px);
+}
+
+/* stars */
+.stars{
+    position:absolute;
+    inset:0;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+/* floating hearts */
+.heart{
+    position:absolute;
+    color:#4da3ff;
+    font-size:18px;
+    animation:floatUp 6s linear infinite;
+    opacity:.6;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    to{
+        transform:translateY(-20vh);
+        opacity:1;
+    }
+}
+
+/* glass card */
+.card{
+    position:relative;
+    z-index:5;
+    width:360px;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.15);
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 40px rgba(0,150,255,.15);
+}
+
+.card h1{
+    font-size:26px;
+    margin-bottom:20px;
+}
+
+.card p{
+    opacity:.85;
+    line-height:1.6;
+}
+
+/* button */
+button{
+    margin-top:25px;
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:#4da3ff;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #4da3ff;
+}
+
+/* fade out */
+.fade{
+    animation:fadeOut 1s forwards;
+}
+
+@keyframes fadeOut{
+    to{
+        opacity:0;
+        transform:scale(.98);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+<div class="stars" id="stars"></div>
+
+<!-- floating hearts -->
+<div class="heart" style="left:10%; animation-delay:0s;">💙</div>
+<div class="heart" style="left:30%; animation-delay:2s;">💙</div>
+<div class="heart" style="left:60%; animation-delay:1s;">💙</div>
+<div class="heart" style="left:80%; animation-delay:3s;">💙</div>
+
+<div class="card" id="card">
+
+<h1>Hi.</h1>
+
+<p>
+Hii babycakess...<br><br>
+
+There's something<br>
+I've been wanting to tell you.
+</p>
+
+<br>
+
+<p style="font-size:22px;">❤️</p>
+
+<button onclick="next()">Begin</button>
+
+</div>
+
+<script>
+
+// stars
+const stars=document.getElementById("stars");
+
+for(let i=0;i<120;i++){
+    const s=document.createElement("div");
+    s.className="star";
+    s.style.left=Math.random()*100+"%";
+    s.style.top=Math.random()*100+"%";
+    s.style.animationDelay=Math.random()*2+"s";
+    stars.appendChild(s);
+}
+
+// next page with fade
+function next(){
+
+document.getElementById("card").classList.add("fade");
+
+setTimeout(()=>{
+
+window.location.href="choose.html";
+
+},1000);
+
+}
+</script>
+
+</body>
+</html>
