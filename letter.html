@@ -6,6 +6,7 @@
 <title>Letter</title>
 
 <style>
+
 *{
 margin:0;
 padding:0;
@@ -21,139 +22,265 @@ font-family:Segoe UI,sans-serif;
 background:#050816;
 overflow:hidden;
 color:white;
+transition:opacity 1s ease;
 }
 
-/* 💙 HEART + SPARK BACKGROUND */
+
+/* 💙 BACKGROUND */
 .background{
 position:absolute;
 width:100%;
 height:100%;
 overflow:hidden;
 z-index:0;
+background:
+radial-gradient(circle at top,#0b1d3a,transparent 40%),
+radial-gradient(circle at bottom,#001020,black);
 }
 
-.heart, .spark{
-position:absolute;
-animation:floatUp linear infinite;
-opacity:.7;
-}
+
+/* 💙 HEARTS + SPARKS */
 
 .heart{
+position:absolute;
 color:#4da3ff;
-font-size:18px;
+animation:floatUp linear infinite;
+opacity:.8;
 }
 
 .spark{
-width:4px;
-height:4px;
+position:absolute;
+width:5px;
+height:5px;
 background:white;
 border-radius:50%;
-box-shadow:0 0 10px #4da3ff;
+box-shadow:
+0 0 10px #4da3ff,
+0 0 20px #4da3ff;
+animation:floatUp linear infinite;
 }
+
 
 @keyframes floatUp{
+
 from{
-transform:translateY(100vh);
-}
-to{
-transform:translateY(-10vh);
-}
-}
-
-/* envelope */
-.envelope{
-width:320px;
-height:220px;
-background:rgba(255,255,255,.08);
-border:1px solid rgba(255,255,255,.15);
-border-radius:18px;
-backdrop-filter:blur(18px);
-display:flex;
-justify-content:center;
-align-items:center;
-cursor:pointer;
-position:relative;
-z-index:2;
-transition:.4s;
-}
-
-.envelope:hover{
-transform:scale(1.05);
-box-shadow:0 0 25px #4da3ff;
-}
-
-/* 📜 PAPER FIXED SCROLL */
-.paper{
-position:fixed;
-bottom:-100%;
-left:50%;
-transform:translateX(-50%);
-width:340px;
-max-height:70vh;
-background:white;
-color:black;
-border-radius:12px;
-padding:20px;
-transition:1s ease;
-overflow-y:auto;
-overflow-x:hidden;
-z-index:10;
-}
-
-.paper.open{
-bottom:50px;
-}
-
-/* text */
-.text{
-white-space:pre-wrap;
-font-size:16px;
-line-height:1.6;
-}
-
-/* cursor */
-.cursor{
-display:inline-block;
-width:8px;
-background:black;
-margin-left:3px;
-animation:blink .7s infinite;
-}
-
-@keyframes blink{
-50%{opacity:0;}
-}
-
-.fade{
+transform:
+translateY(100vh)
+scale(.5);
 opacity:0;
 }
 
-/* hide scrollbar */
-.paper::-webkit-scrollbar{
-display:none;
+20%{
+opacity:1;
 }
+
+to{
+transform:
+translateY(-20vh)
+scale(1.2);
+opacity:0;
+}
+
+}
+
+
+/* 💌 ENVELOPE */
+
+.envelope{
+
+width:320px;
+height:220px;
+
+background:
+rgba(255,255,255,.08);
+
+border:
+1px solid rgba(255,255,255,.2);
+
+border-radius:20px;
+
+backdrop-filter:blur(18px);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+cursor:pointer;
+
+position:relative;
+z-index:2;
+
+font-size:20px;
+
+transition:.4s;
+
+}
+
+
+.envelope:hover{
+
+transform:scale(1.08);
+
+box-shadow:
+0 0 30px #4da3ff;
+
+}
+
+
+
+/* 📜 PAPER */
+
+.paper{
+
+position:fixed;
+
+bottom:-100%;
+
+left:50%;
+
+transform:translateX(-50%);
+
+
+width:340px;
+
+max-height:75vh;
+
+
+background:white;
+
+color:black;
+
+
+border-radius:18px;
+
+
+padding:25px;
+
+
+transition:1s ease;
+
+
+overflow-y:auto;
+
+
+z-index:10;
+
+
+box-shadow:
+0 0 40px rgba(77,163,255,.4);
+
+}
+
+
+.paper.open{
+
+bottom:40px;
+
+}
+
+
+/* TEXT */
+
+.text{
+
+white-space:pre-wrap;
+
+font-size:16px;
+
+line-height:1.7;
+
+}
+
+
+
+/* CURSOR */
+
+.cursor{
+
+display:inline-block;
+
+width:8px;
+
+background:black;
+
+margin-left:3px;
+
+animation:blink .7s infinite;
+
+}
+
+
+@keyframes blink{
+
+50%{
+opacity:0;
+}
+
+}
+
+
+
+/* BUTTON */
+
+.continue{
+
+margin-top:25px;
+
+padding:12px 30px;
+
+border:none;
+
+border-radius:30px;
+
+background:#4da3ff;
+
+color:white;
+
+font-size:16px;
+
+cursor:pointer;
+
+box-shadow:
+0 0 20px #4da3ff;
+
+}
+
+
+
+.paper::-webkit-scrollbar{
+
+display:none;
+
+}
+
 </style>
+
 </head>
 
 <body>
 
-<!-- 💙 background -->
+
 <div class="background" id="bg"></div>
 
-<!-- envelope -->
+
 <div class="envelope" onclick="openLetter()">
+
 💌 Click to Open
+
 </div>
 
-<!-- paper -->
+
+
 <div class="paper" id="paper">
-<div class="text" id="text"></div>
-<span class="cursor">|</span>
-</div>
 
+<div class="text" id="text"></div>
+
+<span class="cursor">|</span>
+
+</div>
 <script>
 
-/* 💙 YOUR ORIGINAL MESSAGE (WALANG GALAW) */
+/* 💙 ILAGAY DITO ANG BUONG MESSAGE MO */
 const message = `Hi babyy....
 
 thankyou for always support me, for always being there for me kahit magkalayo tayo.
@@ -170,13 +297,13 @@ ikaw palang gumagawa sakin kaya feel ko ang special ko.
 
 na parang nahanap ko na talaga ang para sakin.
 and ikaw yun baby, hindi ko man po pinapakita na mahal kita.
-pero sobrang mahal na mahal kita.
+pero sobrang mahal na mahal kits.
 sobrang na aappriciate ko lahat ng efforts mo po.
 and kahit na small details about me natatandaan mo.
 ayun yung nagustuhan ko sayo.
 
 sa tuwing nakakausap kita ang saya saya ko.
-kahit na matampampuhin ako hinahabaan mo pasenya mo sakin.
+kahit na matampuhin ako hinahabaan mo pasenya mo sakin.
 lahat ng gusto ko baby nasa sayo na.
 sana wag kang mapagod sakin ha.
 if kung mapagod ka man po kakaintindi sakin tell me, makikinig ako.
@@ -195,7 +322,8 @@ oeverthinker po kasi ako and yes po sensitive ako mwhehehhe.
 gusto ko rin na magkaroon ka ng free ti,e, like hindi lang sakin umiikot ang mundo mo.
 gusto ko gawin mo parin yung usually na ginagawa mo.
 wag lang makipag harutan sa iba ha.
-
+nako tala lilinisin ko baril ko dito.
+kidding HAHAHAHAHAHA. 
 yun nga po ayokong masakal ka kaya gawin mo kung ano yung gusto mo.
 
 always mo din ako iupdate po para may alam ako.
@@ -207,66 +335,157 @@ from this day foward, i hope we start making memories together.
 not perfect moments, not fancy, just real ones.
 yung may mga araw na natatawa tayo kahit walang dahilan, mga kilig moments natin.
 mag uusap ng kahit anong bagay, i don't know what the future holds.
-but i'm hoping it leads us to more days na magkausap tayo.
+but i'm hoping it leas us to more days na magkausap tayo.
 kahit na malayo tayo sa isa't isa and sana mas magkakilala pa tayo.
 
 i'm really glad i met you.
 you make ordinary days feel better.
-i love you so much.💙
-`;
+i love you so much.💙`;
 
-let i=0;
-let opened=false;
+let i = 0;
+let opened = false;
 
-/* 💌 OPEN */
+
+/* 💌 OPEN LETTER */
 function openLetter(){
+
 if(opened) return;
-opened=true;
 
-document.getElementById("paper").classList.add("open");
-setTimeout(type,800);
+opened = true;
+
+document
+.getElementById("paper")
+.classList
+.add("open");
+
+
+setTimeout(typeText,800);
+
 }
 
-/* ✍️ TYPE */
-function type(){
-const text=document.getElementById("text");
 
-if(i<message.length){
-text.innerHTML += message.charAt(i);
+
+function typeText(){
+
+const text = document.getElementById("text");
+
+
+if(i < message.length){
+
+text.textContent += message.charAt(i);
+
 i++;
-setTimeout(type,20);
+
+setTimeout(typeText,25);
+
+
 }else{
-document.querySelector(".cursor").style.display="none";
-}
+
+
+document
+.querySelector(".cursor")
+.style.display="none";
+
+
+
+/* ❤️ CONTINUE BUTTON */
+
+let btn=document.createElement("button");
+
+btn.innerHTML="Continue ❤️";
+
+btn.className="continue";
+
+
+btn.onclick=function(){
+
+document.body.style.opacity="0";
+
+
+setTimeout(()=>{
+
+window.location.href="./final.html";
+
+},1000);
+
+};
+
+
+document
+.getElementById("paper")
+.appendChild(btn);
+
+
 }
 
-/* 💙 BACKGROUND HEARTS + SPARKS */
-function create(){
+}
+
+
+/* 💙 HEART + SPARK GENERATOR */
+
+function createBackground(){
+
 const bg=document.getElementById("bg");
 
-for(let i=0;i<20;i++){
+
+for(let i=0;i<35;i++){
+
 
 let heart=document.createElement("div");
+
 heart.className="heart";
+
 heart.innerHTML="💙";
+
+
 heart.style.left=Math.random()*100+"%";
-heart.style.top="100%";
-heart.style.fontSize=(10+Math.random()*20)+"px";
-heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+heart.style.fontSize=
+(12+Math.random()*20)+"px";
+
+
+heart.style.animationDuration=
+(5+Math.random()*6)+"s";
+
+
+heart.style.animationDelay=
+Math.random()*5+"s";
+
+
 bg.appendChild(heart);
 
+
+
+
 let spark=document.createElement("div");
+
 spark.className="spark";
+
+
 spark.style.left=Math.random()*100+"%";
-spark.style.top="100%";
-spark.style.animationDuration=(4+Math.random()*6)+"s";
+
+
+spark.style.animationDuration=
+(4+Math.random()*5)+"s";
+
+
+spark.style.animationDelay=
+Math.random()*5+"s";
+
+
 bg.appendChild(spark);
 
+
 }
+
 }
-create();
+
+
+createBackground();
+
 
 </script>
+
 
 </body>
 </html>
